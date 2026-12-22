@@ -127,8 +127,8 @@ public class ScriptCallTargetLib {
         putCtWithIdx(0x003F, new ScriptCallTarget("SavedRotation1", "unknown", null, false));
         putCtWithIdx(0x0042, new ScriptCallTarget("linkWorkerToChr", "unknown", null, p("btlChr")));
         putCtWithIdx(0x0043, new ScriptCallTarget("setWorkerAsPlayer", "unknown", null, true));
-        putCtWithIdx(0x0044, new ScriptCallTarget("PressedButtonsBitfield?", "unknown", null, false)); // used in some trials, not sure the condition exactly
-        putCtWithIdx(0x0046, new ScriptCallTarget("HeldButtonsBitfield", "bitfieldFrom_controllerButton", null, false));
+        putCtWithIdx(0x0044, new ScriptCallTarget("HeldButtonsBitfield", "bitfieldFrom_controllerButton", null, false));
+        putCtWithIdx(0x0046, new ScriptCallTarget("PressedButtonsBitfield", "bitfieldFrom_controllerButton", null, false));
         putUnknownCt(0x0047, 0);
         putCtWithIdx(0x004C, new ScriptCallTarget("controllerButtonPressed1?", "bool", null, p("controllerButton")));
         putCtWithIdx(0x004D, new ScriptCallTarget("controllerButtonPressed2?", "bool", null, p("controllerButton")));
@@ -161,7 +161,7 @@ public class ScriptCallTargetLib {
         putCtWithIdx(0x006F, new ScriptCallTarget("setAllRotationRate1", "unknown", null, p("rate", "float")));
         putCtWithIdx(0x0070, new ScriptCallTarget("setAllRotationRate2", "unknown", null, p("rate", "float")));
         putCtWithIdx(0x0071, new ScriptCallTarget("setAllRotationRate3", "unknown", null, p("rate", "float")));
-        putCtWithIdx(0x0074, new ScriptCallTarget("setTurningDuration", "unknown", null, p("frames", "int")));
+        putCtWithIdx(0x0074, new ScriptCallTarget("setMoveTimeout", "unknown", null, p("frames", "int"))); // longest a move may take, for all levels; turning has its own (0075)
         putCtWithIdx(0x0076, new ScriptCallTarget("getWorkerType", "eventWorkerType", null));
         putCtWithIdx(0x0077, new ScriptCallTarget("stopWorkerMotion", "unknown", null, p("worker")));
         putCtWithIdx(0x0078, new ScriptCallTarget("stopWorkerRotation", "unknown", null, p("worker")));
@@ -183,11 +183,11 @@ public class ScriptCallTargetLib {
         putUnknownCt(0x008D, 1);
         putUnknownCt(0x008E, 1); // noclip: setCollisionHeight()
         putCtWithIdx(0x008F, new ScriptCallTarget("?canTextAdvance", "bool", null, p("msgWindow", "int")));
-        putCtWithIdx(0x0090, new ScriptCallTarget("?getYaw", "float", null, true));
-        putUnknownCt(0x0091, 0);
-        putCtWithIdx(0x0092, new ScriptCallTarget("?getWorkerYaw", "float", null, p("worker")));
-        putUnknownCt(0x0093, 1);
-        putCtWithIdx(0x0094, new ScriptCallTarget("setGravity", "unknown", null, p("g", "int")));
+        putCtWithIdx(0x0090, new ScriptCallTarget("getTargetYaw", "float", null, true));
+        putCtWithIdx(0x0091, new ScriptCallTarget("getYaw", "float", null, true));
+        putCtWithIdx(0x0092, new ScriptCallTarget("getWorkerTargetYaw", "float", null, p("worker")));
+        putCtWithIdx(0x0093, new ScriptCallTarget("getWorkerYaw", "float", null, p("worker")));
+        putCtWithIdx(0x0094, new ScriptCallTarget("setAcceleration", "unknown", null, p("acceleration", "float")));
         putCtWithIdx(0x0095, new ScriptCallTarget("setRotationYaw", "unknown", null, p("float")));
         putCtWithIdx(0x0096, new ScriptCallTarget("setRotationPitch", "unknown", null, p("float")));
         putCtWithIdx(0x0097, new ScriptCallTarget("getMessageWindowState", "messageWindowState", null, p("msgWindow", "int")));
@@ -236,14 +236,14 @@ public class ScriptCallTargetLib {
         putCtWithIdx(0x00D0, new ScriptCallTarget("SavedMotion", "unknown", null, false));
         putCtWithIdx(0x00D1, new ScriptCallTarget("stopWorkerMotion", "unknown", null, true));
         putCtWithIdx(0x00D2, new ScriptCallTarget("stopWorkerRotation", "unknown", null, true));
-        putCtWithIdx(0x00D5, new ScriptCallTarget("playFieldVoiceLine", "unknown", null, p("voiceFile")));
-        putUnknownCt(0x00D6, 0);
+        putCtWithIdx(0x00D5, new ScriptCallTarget("prepareFieldVoiceLine", "unknown", null, p("voiceFile"))); // only makes it ready, 00D6 plays it
+        putCtWithIdx(0x00D6, new ScriptCallTarget("playFieldVoiceLine", "unknown", null, true));
         putCtWithIdx(0x00D7, new ScriptCallTarget("?abortFieldVoiceLine", "unknown", null, true));
         putUnknownCt(0x00D8, 0);
         putUnknownCt(0x00D9, 0);
         putUnknownCt(0x00DA, 0);
-        putCtWithIdx(0x00DB, new ScriptCallTarget("loadAndPlayMagic", "unknown", null, p("magicFile")));
-        putCtWithIdx(0x00DC, new ScriptCallTarget("awaitLoadingOfMagic", "unknown", null, true));
+        putCtWithIdx(0x00DB, new ScriptCallTarget("loadMagic", "unknown", null, p("magicFile"))); // only starts loading, 00DC plays it
+        putCtWithIdx(0x00DC, new ScriptCallTarget("playMagicOnceLoaded", "unknown", null, true));
         putUnknownCt(0x00DE, 0);
         putCtWithIdx(0x00DF, new ScriptCallTarget("playSfx", "unknown", null, p("sfx")));
         putCtWithIdx(0x00E0, new ScriptCallTarget(p("sfx")));
@@ -363,7 +363,7 @@ public class ScriptCallTargetLib {
         putCtWithIdx(0x0170, new ScriptCallTarget("updateSavedRoomAndSpawnpoint", "unknown", null, p("room"), p("spawnpoint", "int"))); // Never used
         putCtWithIdx(0x0171, new ScriptCallTarget("fillPartyMemberHp", "unknown", null, p("playerChar")));
         putCtWithIdx(0x0172, new ScriptCallTarget("fillPartyMemberMp", "unknown", null, p("playerChar")));
-        putCtWithIdx(0x0174, new ScriptCallTarget("VelocityPitch", "unknown", null, false));
+        putCtWithIdx(0x0174, new ScriptCallTarget("getPitch", "float", null, true));
         putUnknownCt(0x0177, 1);
         putUnknownCt(0x0179, 1);
         putUnknownCt(0x017A, 1);
@@ -559,7 +559,7 @@ public class ScriptCallTargetLib {
         putCtWithIdx(0x400D, new ScriptCallTarget("waitForFade", "unknown", null)); // only for the black and white fades
         putUnknownCt(0x400E, 1);
         putUnknownCt(0x400F, 1);
-        putCtWithIdx(0x4013, new ScriptCallTarget("setActorLight", "unknown", null, p("lightIndex", "int"), p("r", "int"), p("b", "int"), p("g", "int"), p("polar", "float"), p("azimuth", "float")));
+        putCtWithIdx(0x4013, new ScriptCallTarget("setLight", "unknown", null, p("lightIndex", "int"), p("r", "int"), p("g", "int"), p("b", "int"), p("yaw", "int"), p("pitch", "int"))); // scene lights 0-2, 3 is ambient; angles in degrees
         putUnknownCt(0x4014, 1);
         putUnknownCt(0x4015, 2);
         putCtWithIdx(0x4016, new ScriptCallTarget("setMainCharMoveSpeed", "unknown", null, p("moveType"), p("speed", "float")));
@@ -932,9 +932,9 @@ public class ScriptCallTargetLib {
         putUnknownCt(0x703F, "camReq", 2);
         putUnknownCt(0x7040, "btlMagicStart", 1);
         putUnknownCt(0x7041, "btlMagicEnd", 0);
-        putCtWithIdx(0x7042, new ScriptCallTarget("displayBattleString", "unknown", "btlMes", p("msgWindow", "int"), p("string", "localString"), p("x?", "int"), p("y?", "int"), p("align", "textAlignment")));
-        putCtWithIdx(0x7043, new ScriptCallTarget("closeTextOnConfirm", "unknown", "btlMesWait", p("msgWindow", "int")));
-        putCtWithIdx(0x7044, new ScriptCallTarget("closeTextImmediately", "unknown", "btlMesClose", p("msgWindow", "int")));
+        putCtWithIdx(0x7042, new ScriptCallTarget("displayBattleString", "unknown", "btlmes", p("msgWindow", "int"), p("string", "localString"), p("x?", "int"), p("y?", "int"), p("align", "textAlignment")));
+        putCtWithIdx(0x7043, new ScriptCallTarget("closeTextOnConfirm", "unknown", "btlmeswait", p("msgWindow", "int")));
+        putCtWithIdx(0x7044, new ScriptCallTarget("closeTextImmediately", "unknown", "btlmesclose", p("msgWindow", "int")));
         putUnknownCt(0x7045, "btlDistTargetFrame", 1);
         putUnknownCt(0x7046, "btlSplineStart", 1);
         putUnknownCt(0x7047, "btlSplineRegist", 2);
@@ -1105,7 +1105,7 @@ public class ScriptCallTargetLib {
         putUnknownCt(0x70EC, "btlGetItemNum", 1);
         putCtWithIdx(0x70ED, new ScriptCallTarget("giveItem", "unknown", "btlGetItem", p("item", "command"), p("amount", "int")));
         putCtWithIdx(0x70EE, new ScriptCallTarget("RollYojimboCommand", "command", "btlGetYoujinboCommand", p("motivation", "int"), p("unknown")));
-        putCtWithIdx(0x70EF, new ScriptCallTarget(null, "unknown", "btlSetEffSignal", p("btlChr"), p(2)));
+        putCtWithIdx(0x70EF, new ScriptCallTarget(null, "unknown", "btlSendEffSignal", p("btlChr"), p(2)));
         putUnknownCt(0x70F0, "btlGetCameraCount", "float", 0);
         putCtWithIdx(0x70F1, new ScriptCallTarget("clearOwnCommands", "unknown", "btlCommandClear", true));
         putCtWithIdx(0x70F2, new ScriptCallTarget("addCommandToSelf", "unknown", "btlCommandSet", p("command")));
